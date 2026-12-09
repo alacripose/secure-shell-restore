@@ -1,0 +1,30 @@
+[Unit]
+Description=Secure Shell game-learning store worker (receipted heartbeat and plan inbox)
+After=network-online.target mongod.service secure-shell-axis.service
+Wants=network-online.target secure-shell-axis.service
+# The worker is the permanent fixture; it is restarted whether it failed or was stopped.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=secure-shell
+Group=secure-shell
+WorkingDirectory=/opt/secure-shell-game
+Environment=PYTHONPATH=/opt/secure-shell-game
+Environment=AXIS_URL=http://127.0.0.1:8787
+LoadCredentialEncrypted=mongo-uri:/etc/secure-shell/mongo-uri.cred
+ExecStart=/opt/drill-venv/bin/python -m impl.game.worker run --credential mongo-uri --inbox /var/lib/secure-shell/game-inbox --archive /var/lib/secure-shell/game-archive --status /var/lib/secure-shell/game-store-status.json --interval 15
+Restart=always
+RestartSec=5
+StateDirectory=secure-shell
+ReadWritePaths=/var/lib/secure-shell
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

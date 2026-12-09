@@ -111,6 +111,10 @@ def main() -> int:
     app = MongoClient(app_uri, serverSelectionTimeoutMS=3000)
     app.admin.command("ping")
     app["secure_shell"]["packages"].create_index("digest")
+    # The game-learning collections use the same authority: their five indexes are created here so
+    # a fresh host is ready for admission before the first episode is offered, not after it fails.
+    from impl.game.admission import ensure_indexes
+    ensure_indexes(app, "secure_shell")
 
     CRED_DIR.mkdir(parents=True, exist_ok=True)
     PLAIN.write_text(app_uri, encoding="utf-8")

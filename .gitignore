@@ -11,3 +11,7 @@ node_modules/
 !.cache/normalize_lf.py
 !.cache/hg_ci_gate.py
 *.tmp
+reports/game-store-status.json
+
+# A capture, not content: the host status report names a live route.
+/reports/host-and-route-status.json
